@@ -1,1 +1,58 @@
 Welcome to the mdn-local wiki!
+
+## Status
+
+See project [mdn yari](https://github.com/website-local/mdn-local/projects/1) for current status on supporting [yari](https://github.com/mdn/yari), the current platform powering mdn.
+
+Most of mdn features **excluding** [quick search](https://github.com/website-local/mdn-local/issues/449), full-site search, multi-language switching, scroll to highlight on sidebar works with a modern web browser and double-clicking the `index.html` from a fully extracted release.
+
+The packages from [releases](https://github.com/website-local/mdn-local/releases) should work on 2 methods:
+1. Directly opened by a browser via `file:` protocol.
+2. Served in any subpath by any http or https server, accessed via `http:` or `https:` protocol.
+
+This project is not yet published to npm registry.
+
+## Summary
+
+`mdn-local` is a project focusing to download the all the accessible docs and examples on [MDN Web Docs](https://developer.mozilla.org/) for a specified locale, and resources required for running and viewing this in local device, or local-area network, making it (mostly) work without any external network access (meaning the internet).
+
+For locales other than `en-US`, `en-US` docs would be fetched for pages not localized (not found on mdn).
+
+## Quick start
+
+Goto [releases](https://github.com/website-local/mdn-local/releases), download a package (not the source code), extract it to some path of your drive, double-click `index.html` and enjoy your docs.
+
+## Usage
+
+`mdn-local` is based on [website-scrap-engine](https://github.com/website-local/website-scrap-engine), the main entry in [mdn-downloader.ts](https://github.com/website-local/mdn-local/blob/0.4.0/src/mdn/mdn-downloader.ts). Below is an example of using it to download mdn docs:
+
+```typescript
+import createDownloader from './mdn-downloader';
+
+createDownloader({
+  // The path to download docs to
+  localRoot: '/home/user1000/developer.mozilla.org_20230409_zh-CN',
+  meta: {
+    // The locale of MDN docs to get
+    locale: 'zh-CN',
+    // Configure if http2 is enabled for http connection
+    http2: false,
+    // Configure if ipv6 is prefered on dns lookuping
+    preferIpv6: true
+  }
+}).then(d => d.onIdle().then(() => d.dispose()))
+  .catch(console.error);
+
+```
+
+## History
+
+This project starts back in early 2019, before the [yari](https://github.com/mdn/yari) landed, when accessing mdn docs is quite slow even with the help of [CDN](https://hacks.mozilla.org/2018/05/cdn-bcd-and-svg-mdn-changelog-for-april-2018/#cdn-apr-18).
+
+I had spent a lot of time searching the internet with verious of search engines with results from [stackoverflow](https://stackoverflow.com/q/9501882) for example, there was many existing work, including the official [link to s3](https://mdn-downloads.s3-us-west-2.amazonaws.com/developer.mozilla.org.tar.gz) with a huge tarball, which requires a lot of resources in other CDN domains, making it unable to work offline.
+
+Some third-party solutions like [DevDocs](http://devdocs.io/), [dash](http://kapeli.com/dash), [dochub](https://github.com/rgarcia/dochub) existed, and [kiwix](https://farm.openzim.org/recipes/developer.mozilla.org_en) added support in late 2020.
+
+Back then, mdn docs is containing a lot of dead or broken links, and internal links ofter link across locales, it is hard to read even if using the online version, none of the solutions mentioned above resolved this in the 2019, that why the project begun.
+
+
