@@ -57,7 +57,12 @@ Back then, mdn docs is containing a lot of dead or broken links, and internal li
 
 It started firstly in pure javascript, good for quick code and debug, using callbacks for modifing the content of resources. The first release [0.0.1](https://github.com/website-local/mdn-local/tree/0.0.1) came out at Sep 8, 2019, with a very limited subset of mdn docs, and became more complete at Dec 11, 2019, when release [0.0.6](https://github.com/website-local/mdn-local/tree/0.0.6) came out.
 
+It processes the link before it get requested to relative form, making it faster for the resource containing the link to be written to disk, reducing the usage of memory. Many links got redirected for many times in that time, so a placeholder is used to redirect the original page to the new page.
+
 The project is firstly developed privately, but become [open source](https://github.com/website-local/mdn-local/issues/15) at Oct 8, 2019.
 
 With the development of mdn-local, the project grows bigger, and javascript is getting harder to handle a project at that scale, so the refactoring begun at Jun 14, 2020, when project [website-scrap-engine](https://github.com/website-local/website-scrap-engine) begun, which is a general-purpose rewrite of core part of this repo in typescript, based on the long-term experience of this project, where life cycles replaced the callbacks.
 
+Life cycles are a set of functions, receving the links and resources as arguments, using the return value for processed result, making it easier to combine processes, and the new data structure, `Resource`, for all the info to be hold of resource (pages, css, js, sitemap, binary files) to be download, or downloaded.
+
+The project was migrated to [website-scrap-engine](https://github.com/website-local/website-scrap-engine) and typescript at [Aug 10, 2020](https://github.com/website-local/mdn-local/issues/51), branch [v0.1](https://github.com/website-local/mdn-local/tree/v0.1) is kept for legacy code before this.
