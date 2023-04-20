@@ -49,10 +49,15 @@ createDownloader({
 
 This project starts back in early 2019, before the [yari](https://github.com/mdn/yari) landed, when accessing mdn docs is quite slow even with the help of [CDN](https://hacks.mozilla.org/2018/05/cdn-bcd-and-svg-mdn-changelog-for-april-2018/#cdn-apr-18).
 
-I had spent a lot of time searching the internet with verious of search engines with results from [stackoverflow](https://stackoverflow.com/q/9501882) for example, there was many existing work, including the official [link to s3](https://mdn-downloads.s3-us-west-2.amazonaws.com/developer.mozilla.org.tar.gz) with a huge tarball, which requires a lot of resources in other CDN domains, making it unable to work offline.
+We had spent a lot of time searching the internet with verious of search engines with results from [stackoverflow](https://stackoverflow.com/q/9501882) for example, there was many existing work, including the official [link to s3](https://mdn-downloads.s3-us-west-2.amazonaws.com/developer.mozilla.org.tar.gz) with a huge tarball, which requires a lot of resources in other CDN domains, making it unable to work offline.
 
 Some third-party solutions like [DevDocs](http://devdocs.io/), [dash](http://kapeli.com/dash), [dochub](https://github.com/rgarcia/dochub) existed, and [kiwix](https://farm.openzim.org/recipes/developer.mozilla.org_en) added support in late 2020.
 
 Back then, mdn docs is containing a lot of dead or broken links, and internal links ofter link across locales, it is hard to read even if using the online version, none of the solutions mentioned above resolved this in the 2019, that why the project begun.
 
+It started firstly in pure javascript, good for quick code and debug, using callbacks for modifing the content of resources. The first release [0.0.1](https://github.com/website-local/mdn-local/tree/0.0.1) came out at Sep 8, 2019, with a very limited subset of mdn docs, and became more complete at Dec 11, 2019, when release [0.0.6](https://github.com/website-local/mdn-local/tree/0.0.6) came out.
+
+The project is firstly developed privately, but become [open source](https://github.com/website-local/mdn-local/issues/15) at Oct 8, 2019.
+
+With the development of mdn-local, the project grows bigger, and javascript is getting harder to handle a project at that scale, so the refactoring begun at Jun 14, 2020, when project [website-scrap-engine](https://github.com/website-local/website-scrap-engine) begun, which is a general-purpose rewrite of core part of this repo in typescript, based on the long-term experience of this project, where life cycles replaced the callbacks.
 
