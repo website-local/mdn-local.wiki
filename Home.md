@@ -4,7 +4,7 @@ Welcome to the mdn-local wiki!
 
 See project [mdn yari](https://github.com/website-local/mdn-local/projects/1) for current status on supporting [yari](https://github.com/mdn/yari), the current platform powering mdn.
 
-Most of mdn features **excluding** [quick search](https://github.com/website-local/mdn-local/issues/449), full-site search, multi-language switching, scroll to highlight on sidebar works with a modern web browser and double-clicking the `index.html` from a fully extracted release.
+Most of mdn features **excluding** [quick search](https://github.com/website-local/mdn-local/issues/449), full-site search, multi-language switching, [scroll to highlight on sidebar](https://github.com/website-local/mdn-local/issues/834) works with a modern web browser and double-clicking the `index.html` from a fully extracted release.
 
 The packages from [releases](https://github.com/website-local/mdn-local/releases) should work on 2 methods:
 1. Directly opened by a browser via `file:` protocol.
