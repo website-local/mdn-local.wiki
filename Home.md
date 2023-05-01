@@ -61,8 +61,14 @@ It processes the link before it get requested to relative form, making it faster
 
 The project is firstly developed privately, but become [open source](https://github.com/website-local/mdn-local/issues/15) at Oct 8, 2019.
 
+At the beginning of this, mdn ui is based on jquery, when ui scripts are simple to be modified for local usage, but in maybe 2019 H2, it changed to react, and http requests like fetch is used, and contents were generated from `window._react_data` if scripting is enabled, but the whole page was still static, so the data could be generated from page so that links inside can be converted.
+
 With the development of mdn-local, the project grows bigger, and javascript is getting harder to handle a project at that scale, so the refactoring begun at Jun 14, 2020, when project [website-scrap-engine](https://github.com/website-local/website-scrap-engine) begun, which is a general-purpose rewrite of core part of this repo in typescript, based on the long-term experience of this project, where life cycles replaced the callbacks.
 
 Life cycles are a set of functions, receving the links and resources as arguments, using the return value for processed result, making it easier to combine processes, and the new data structure, `Resource`, for all the info to be hold of resource (pages, css, js, sitemap, binary files) to be download, or downloaded.
 
 The project was migrated to [website-scrap-engine](https://github.com/website-local/website-scrap-engine) and typescript at [Aug 10, 2020](https://github.com/website-local/mdn-local/issues/51), branch [v0.1](https://github.com/website-local/mdn-local/tree/v0.1) is kept for legacy code before this.
+
+In 2020 Q4, mozilla [annouced](https://hacks.mozilla.org/2020/10/mdn-web-docs-evolves-lowdown-on-the-upcoming-new-platform/) [yari](https://github.com/mdn/yari), the new platform of mdn, a lot has changed since then. Most of them are tracked on issue [#179](https://github.com/website-local/mdn-local/issues/179) and project [#1](https://github.com/website-local/mdn-local/projects/1).
+
+The new frontend codebase is so hard to modify that we had to reimplement all the ui events and the rendering of the [compatibility table](https://github.com/website-local/mdn-local/issues/194). As a tech note, the new mdn frontend is like the history-based spa route, where wrong route lead to an error page, in which the root path `/` is used to detect route, but for local usage, the root path is not fixed and is hard to detect.
