@@ -77,7 +77,7 @@ The new frontend codebase is so hard to modify that we had to reimplement all th
 
 MDN has made [yari](https://github.com/mdn/yari) open source, so evenyone can get a copy of its code and run it locally, but it does not fit into the offline case.
 
-** Complexity **
+**Complexity**
 
 Project [yari](https://github.com/mdn/yari) needs a development environment set up and many external dependencies like the [npm dependencies](https://github.com/mdn/yari/blob/main/package.json), en-US [content](https://github.com/mdn/content), [translated-content](https://github.com/mdn/translated-content) and possibily much more.
 
@@ -85,6 +85,6 @@ Also, since it's full-featured, a real backend service app would be needed, eith
 
 So, you'll need a server, or a set of servers, and development and opeation skills to setup and run yari in your own environment, this takes many time.
 
-** External resources **
+**External resources**
 
 MDN contains a large amount of external resources, including [examples](https://github.com/orgs/mdn) at `mdn.github.io`, images on `*.mdn.mozit.cloud`, scripts on public cdns, part of which in the yari source code, and others in pages, examples, and contents.
