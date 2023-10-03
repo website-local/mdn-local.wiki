@@ -72,3 +72,19 @@ The project was migrated to [website-scrap-engine](https://github.com/website-lo
 In 2020 Q4, mozilla [annouced](https://hacks.mozilla.org/2020/10/mdn-web-docs-evolves-lowdown-on-the-upcoming-new-platform/) [yari](https://github.com/mdn/yari), the new platform of mdn, a lot has changed since then. Most of them are tracked on issue [#179](https://github.com/website-local/mdn-local/issues/179) and project [#1](https://github.com/website-local/mdn-local/projects/1).
 
 The new frontend codebase is so hard to modify that we had to reimplement all the ui events and the rendering of the [compatibility table](https://github.com/website-local/mdn-local/issues/194). As a tech note, the new mdn frontend is like the history-based spa route, where wrong route lead to an error page, in which the root path `/` is used to detect route, but for local usage, the root path is not fixed and is hard to detect.
+
+## Why not clone yari
+
+MDN has made [yari](https://github.com/mdn/yari) open source, so evenyone can get a copy of its code and run it locally, but it does not fit into the offline case.
+
+** Complexity **
+
+Project [yari](https://github.com/mdn/yari) needs a development environment set up and many external dependencies like the [npm dependencies](https://github.com/mdn/yari/blob/main/package.json), en-US [content](https://github.com/mdn/content), [translated-content](https://github.com/mdn/translated-content) and possibily much more.
+
+Also, since it's full-featured, a real backend service app would be needed, either [kuma](https://github.com/mdn/kuma), or [rumba](https://github.com/mdn/rumba), and databases, search engines.
+
+So, you'll need a server, or a set of servers, and development and opeation skills to setup and run yari in your own environment, this takes many time.
+
+** External resources **
+
+MDN contains a large amount of external resources, including [examples](https://github.com/orgs/mdn) at `mdn.github.io`, images on `*.mdn.mozit.cloud`, scripts on public cdns, part of which in the yari source code, and others in pages, examples, and contents.
